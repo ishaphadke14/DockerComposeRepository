@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /codeBase
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    pandas \
+    numpy \
+    scipy==1.10.1 \
+    scikit-learn
+
+COPY UE_07_App5.py /codeBase/UE_07_App5.py
+
+RUN chmod +x /codeBase/UE_07_App5.py
+
+CMD ["python3", "/codeBase/UE_07_App5.py"]

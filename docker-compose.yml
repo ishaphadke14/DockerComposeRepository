@@ -1,0 +1,49 @@
+services:
+  activation_data:
+    # 🛠️ FIX: Added build context
+    build:
+      context: .
+      dockerfile: Dockerfile_Activation
+    image: activationbase_app07
+    container_name: activation_container
+    volumes:
+      # Use absolute path for robustness on Windows
+      - C:\Users\hp\Task06\pybrain\local_activation:/activationBase:ro
+    command: tail -f /dev/null
+
+  knowledge_base:
+    # 🛠️ FIX: Added build context
+    build:
+      context: .
+      dockerfile: Dockerfile_Knowledge
+    image: knowledgebase_app07
+    container_name: knowledge_container
+    depends_on:
+      - activation_data
+    volumes:
+      # Use absolute path for robustness on Windows
+      - C:\Users\hp\Task06\pybrain\local_knowledge:/knowledgeBase:ro
+    command: tail -f /dev/null
+
+  code_executor:
+    # 🛠️ FIX: Added build context
+    build:
+      context: .
+      dockerfile: Dockerfile_Code
+    image: codebase_app07
+    container_name: code_container
+    depends_on:
+      - knowledge_base
+    volumes:
+      # Use absolute paths to guarantee correct mounting
+      - C:\Users\hp\Task06\pybrain\local_activation:/mnt/activation:ro
+      - C:\Users\hp\Task06\pybrain\local_knowledge:/mnt/knowledge:ro
+      - C:\Users\hp\Task06\pybrain\local_code:/codeBase:ro
+      
+      # PyBrain module mount (ensure Python version is correct)
+      - C:\Users\hp\Task06\pybrain\pybrain:/usr/local/lib/python3.11/site-packages/pybrain
+      
+    environment:
+      - MODEL_PATH=/mnt/knowledge/currentSolution.pickle
+      - ACTIVATION_PATH=/mnt/activation/activation_data.csv
+    command: python3 /codeBase/UE_07_App5.py

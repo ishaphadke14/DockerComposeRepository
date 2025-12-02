@@ -1,0 +1,9 @@
+FROM busybox:latest
+
+RUN mkdir -p /knowledgeBase
+
+COPY currentSolution.pickle /knowledgeBase/currentSolution.pickle
+
+WORKDIR /knowledgeBase
+
+CMD ["tail", "-f", "/dev/null"]

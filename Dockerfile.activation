@@ -1,0 +1,9 @@
+FROM busybox:latest
+
+RUN mkdir -p /activationBase
+
+COPY currentActivation.csv /activationBase/currentActivation.csv
+
+WORKDIR /activationBase
+
+CMD ["tail", "-f", "/dev/null"]
